@@ -4,7 +4,7 @@ import { useEffect } from 'react';
  * Observes all elements with the `.reveal` class and adds `.is-visible`
  * when they enter the viewport. Respects prefers-reduced-motion.
  */
-export function useScrollReveal() {
+export function useScrollReveal(trigger?: unknown) {
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>('.reveal');
     if (!elements.length) return;
@@ -33,5 +33,5 @@ export function useScrollReveal() {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
+  }, [trigger]);
 }

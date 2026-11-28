@@ -4,9 +4,23 @@ import { siteConfig } from '../config/siteConfig';
 import { VertexLogo } from './VertexLogo';
 import './Footer.css';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigateLegal?: (page: 'privacidade' | 'termos') => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigateLegal }) => {
   const { brand, navigation, solutions, contact } = siteConfig;
   const configuredSocials = contact.socials.filter((s) => s.url && s.url.trim().length > 0);
+
+  const handleLegalClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    page: 'privacidade' | 'termos'
+  ) => {
+    if (onNavigateLegal) {
+      e.preventDefault();
+      onNavigateLegal(page);
+    }
+  };
 
   return (
     <footer className="site-footer">
@@ -85,6 +99,25 @@ export const Footer: React.FC = () => {
           <p className="footer-copy">
             &copy; {brand.copyrightYear} {brand.name}. Todos os direitos reservados.
           </p>
+          <div className="footer-legal">
+            <a
+              href="/privacidade"
+              className="footer-legal-link"
+              onClick={(e) => handleLegalClick(e, 'privacidade')}
+            >
+              Política de Privacidade
+            </a>
+            <span className="footer-legal-sep" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="/termos"
+              className="footer-legal-link"
+              onClick={(e) => handleLegalClick(e, 'termos')}
+            >
+              Termos de Uso
+            </a>
+          </div>
         </div>
       </div>
     </footer>
